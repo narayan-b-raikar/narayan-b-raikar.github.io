@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Keeps the old address of Tarkakosha working: every link goes on to the same passage at the new address. -->
+<html lang="sa">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://tarkakosha.github.io/">
+  <title>तर्ककोषः</title>
+</head>
+<body>
+  <main>
+    <h1>तर्ककोषः</h1>
+    <p><a id="new" href="https://tarkakosha.github.io/">तर्ककोषस्य नूतनं स्थानम् (<span lang="en">The new address of Tarkakosha</span>)</a></p>
+  </main>
+  <script>
+    // What follows /Tarkakosha/, with the part after #, says which passage it is.
+    const old = /^\/tarkakosha(\/|$)/i;
+    if (old.test(location.pathname)) {
+      const a = document.getElementById('new');
+      a.href = 'https://tarkakosha.github.io/' + location.pathname.replace(old, '').replace(/^\/+/, '')
+        + location.search + location.hash;
+      location.replace(a.href);
+    }
+  </script>
+</body>
+</html>
